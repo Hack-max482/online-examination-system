@@ -5,6 +5,15 @@
   const STUDENTS_KEY = 'oes_static_students_v1';
   const RESULTS_KEY = 'oes_static_results_v1';
   const TOKEN_KEY = 'oes_static_admin_token_v1';
+  const ADMIN_PASSCODE_SHA256 = '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9';
+
+  async function sha256Hex(text) {
+    const buf = new TextEncoder().encode(text);
+    const hash = await crypto.subtle.digest('SHA-256', buf);
+    return Array.from(new Uint8Array(hash))
+      .map(b => b.toString(16).padStart(2, '0'))
+      .join('');
+  }
 
   const QUESTIONS = [
     {
@@ -241,7 +250,11 @@
     if (pathname === '/api/admin/login' && method === 'POST') {
       const { password } = parseBody(options);
       if (!password) {
-        return jsonResponse({ success: false, error: 'Please enter a passcode.' }, 401);
+        return jsonResponse({ success: false, error: 'Incorrect faculty passcode. Please try again.' }, 401);
+      }
+      const enteredHash = await sha256Hex(password);
+      if (enteredHash !== ADMIN_PASSCODE_SHA256) {
+        return jsonResponse({ success: false, error: 'Incorrect faculty passcode. Please try again.' }, 401);
       }
       const token = 'local-' + Math.random().toString(36).slice(2) + Date.now().toString(36);
       sessionStorage.setItem(TOKEN_KEY, token);
