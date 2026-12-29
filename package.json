@@ -1,0 +1,15 @@
+{
+  "name": "online-examination-system",
+  "version": "1.0.0",
+  "description": "Online Examination System with Webcam Proctoring — Diploma Computer Engineering Microproject",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "sql.js": "^1.10.0"
+  },
+  "author": "",
+  "license": "ISC"
+}

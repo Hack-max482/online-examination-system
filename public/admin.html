@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty Admin Console — Online Examination System</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#004ac6',
+            'primary-container': '#2563eb',
+            'secondary': '#1d4ed8',
+            'on-primary': '#ffffff',
+            'on-surface': '#131b2e',
+            'on-surface-variant': '#434655',
+            'surface': '#faf8ff',
+            'surface-container-lowest': '#ffffff',
+            'surface-container-low': '#f2f3ff',
+            'surface-container': '#eaedff',
+            'outline': '#737686',
+            'outline-variant': '#c3c6d7',
+            'error': '#ba1a1a',
+            'error-container': '#ffdad6',
+          },
+          fontFamily: {
+            'headline': ['Plus Jakarta Sans', 'sans-serif'],
+            'body': ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="font-body bg-gradient-to-b from-[#e0f2fe] via-[#eff6ff] to-[#f8fafc] text-on-surface min-h-screen flex flex-col">
+
+  <!-- Unified Top Navigation Bar -->
+  <header class="bg-[#0f172a] text-white px-3.5 sm:px-6 py-3 shadow-md border-b border-slate-800 shrink-0 z-30 sticky top-0">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+      
+      <!-- Brand & Icon -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <span class="w-9 h-9 rounded-xl bg-primary-container text-white flex items-center justify-center shadow-xs">
+          <span class="material-symbols-outlined text-xl">school</span>
+        </span>
+        <div>
+          <h1 class="font-headline font-bold text-sm sm:text-base leading-tight tracking-tight">Online Examination System</h1>
+          <p class="text-[11px] text-slate-400 font-medium">Computer Engineering — Diploma Microproject</p>
+        </div>
+      </div>
+      
+      <!-- Navigation Action -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a href="/" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-xl border border-slate-700 transition-all active:scale-95 shadow-xs">
+          <span class="material-symbols-outlined text-base">arrow_back</span>
+          <span>Take Exam</span>
+        </a>
+
+        <!-- Sign out button (visible only when authenticated) -->
+        <button id="logout-btn" onclick="adminLogout()" class="hidden inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-rose-300 hover:text-white bg-rose-950/40 hover:bg-rose-900/60 px-3 py-1.5 rounded-xl border border-rose-800/60 transition-all active:scale-95">
+          <span class="material-symbols-outlined text-sm">lock</span>
+          <span>Sign Out</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ==========================================
+       SECTION 1: FACULTY AUTHENTICATION LOCK SCREEN
+       ========================================== -->
+  <div id="auth-section" class="flex-1 flex flex-col items-center justify-center p-4 sm:p-6">
+    <div class="bg-white rounded-3xl shadow-xl w-full max-w-md p-6 sm:p-8 border border-slate-200/80 text-center">
+      
+      <!-- Shield Icon -->
+      <div class="w-16 h-16 rounded-2xl bg-blue-50 text-primary flex items-center justify-center mx-auto mb-4 shadow-xs">
+        <span class="material-symbols-outlined text-3xl">admin_panel_settings</span>
+      </div>
+
+      <h2 class="font-headline text-2xl font-bold text-slate-900 tracking-tight">Faculty Authorization</h2>
+      <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-6">Enter your Faculty Master Passcode to access candidate submissions and proctoring telemetry.</p>
+
+      <form id="auth-form" class="space-y-4 text-left">
+        <div>
+          <label for="admin-passcode" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Master Passcode</label>
+          <div class="relative">
+            <span class="material-symbols-outlined absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none text-lg">key</span>
+            <input type="password" id="admin-passcode" placeholder="Enter master passcode" required autofocus
+                   class="pl-10 pr-10 block w-full rounded-xl border-slate-200 shadow-xs focus:border-primary focus:ring-primary text-sm py-2.5 bg-slate-50/50">
+            <button type="button" onclick="togglePassVisibility()" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600">
+              <span id="pass-visibility-icon" class="material-symbols-outlined text-lg">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" id="auth-btn" class="w-full flex justify-center items-center gap-2 py-2.5 px-4 rounded-xl shadow-md text-sm font-bold text-white bg-primary hover:bg-secondary focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-all active:scale-95">
+          <span>Unlock Admin Console</span>
+          <span class="material-symbols-outlined text-base">lock_open</span>
+        </button>
+
+        <p id="auth-error" class="text-xs text-rose-600 font-semibold text-center mt-2 empty:hidden"></p>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- ==========================================
+       SECTION 2: PROTECTED FACULTY DASHBOARD
+       ========================================== -->
+  <main id="dashboard-section" class="hidden flex-1 max-w-7xl w-full mx-auto p-3.5 sm:p-6 lg:p-8 flex flex-col gap-6">
+    
+    <!-- Hero Banner -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold border border-blue-200 mb-2">
+          <span>📊</span> Faculty Assessment Dashboard
+        </div>
+        <h2 class="font-headline text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Candidate Submissions & Proctor Logs</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">Real-time candidate scorecards, proctor surveillance tracking, and malpractice auditing.</p>
+      </div>
+      
+      <div class="flex items-center gap-2 self-start sm:self-center">
+        <button onclick="loadResults()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 shadow-xs text-xs sm:text-sm font-bold transition-all active:scale-95">
+          <span class="material-symbols-outlined text-base text-primary">refresh</span>
+          Refresh Live Data
+        </button>
+      </div>
+    </div>
+
+    <!-- Live KPI Metric Cards -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      
+      <!-- Card 1: Total Candidates -->
+      <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-xs border border-slate-200/90 flex items-center justify-between">
+        <div>
+          <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Candidates</p>
+          <h3 id="stat-total" class="text-2xl sm:text-3xl font-headline font-bold text-slate-900 mt-1">0</h3>
+          <p class="text-[11px] text-slate-400 mt-0.5">Total submissions</p>
+        </div>
+        <div class="w-11 h-11 rounded-xl bg-blue-50 text-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-2xl">groups</span>
+        </div>
+      </div>
+
+      <!-- Card 2: Pass Rate -->
+      <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-xs border border-slate-200/90 flex items-center justify-between">
+        <div>
+          <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Pass Rate</p>
+          <h3 id="stat-pass-rate" class="text-2xl sm:text-3xl font-headline font-bold text-emerald-600 mt-1">0%</h3>
+          <p id="stat-passed-count" class="text-[11px] text-emerald-600/80 mt-0.5">0 passed</p>
+        </div>
+        <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+          <span class="material-symbols-outlined text-2xl">verified</span>
+        </div>
+      </div>
+
+      <!-- Card 3: Violations Logged -->
+      <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-xs border border-slate-200/90 flex items-center justify-between">
+        <div>
+          <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Proctor Flags</p>
+          <h3 id="stat-violations" class="text-2xl sm:text-3xl font-headline font-bold text-amber-600 mt-1">0</h3>
+          <p class="text-[11px] text-amber-600/80 mt-0.5">Malpractice strikes</p>
+        </div>
+        <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+          <span class="material-symbols-outlined text-2xl">warning</span>
+        </div>
+      </div>
+
+      <!-- Card 4: Terminations -->
+      <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-xs border border-slate-200/90 flex items-center justify-between">
+        <div>
+          <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Terminations</p>
+          <h3 id="stat-terminated" class="text-2xl sm:text-3xl font-headline font-bold text-rose-600 mt-1">0</h3>
+          <p class="text-[11px] text-rose-600/80 mt-0.5">3-strike auto-submits</p>
+        </div>
+        <div class="w-11 h-11 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
+          <span class="material-symbols-outlined text-2xl">gavel</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Table Card Container -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+      
+      <!-- Filter and Search Header -->
+      <div class="p-4 border-b border-slate-100 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        
+        <!-- Search bar -->
+        <div class="relative flex-1 max-w-sm">
+          <span class="material-symbols-outlined absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 pointer-events-none text-lg">search</span>
+          <input type="text" id="search-input" placeholder="Search by candidate name or roll no..." 
+                 class="pl-9 block w-full rounded-xl border-slate-200 shadow-xs focus:border-primary focus:ring-primary text-xs sm:text-sm py-2 bg-white">
+        </div>
+
+        <div class="flex items-center gap-3">
+          <!-- Status Filter -->
+          <select id="status-filter" class="rounded-xl border-slate-200 shadow-xs text-xs sm:text-sm py-2 px-3 focus:border-primary focus:ring-primary bg-white font-medium text-slate-700">
+            <option value="all">All Statuses</option>
+            <option value="passed">Passed Only</option>
+            <option value="failed">Failed Only</option>
+            <option value="terminated">Terminated Only</option>
+          </select>
+
+          <!-- Record Badge -->
+          <span id="record-count" class="text-xs font-bold text-slate-600 bg-slate-200/70 px-3 py-1.5 rounded-xl whitespace-nowrap">
+            0 records
+          </span>
+        </div>
+
+      </div>
+
+      <!-- Results Table View -->
+      <div id="table-container" class="overflow-x-auto min-h-[300px]">
+        <div class="p-16 text-center text-slate-400 font-medium" id="loading-msg">
+          <span class="material-symbols-outlined animate-spin text-3xl mb-2 text-primary">progress_activity</span>
+          <p class="text-sm">Loading candidate evaluation records...</p>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Unified Footer -->
+  <footer class="mt-auto border-t border-slate-200 bg-white/80 py-4 text-center text-xs text-slate-500 font-medium">
+    Online Examination System · Computer Engineering Diploma Microproject
+  </footer>
+
+  <script>
+    'use strict';
+
+    const authSection = document.getElementById('auth-section');
+    const authForm = document.getElementById('auth-form');
+    const adminPasscode = document.getElementById('admin-passcode');
+    const authBtn = document.getElementById('auth-btn');
+    const authError = document.getElementById('auth-error');
+    const logoutBtn = document.getElementById('logout-btn');
+
+    const dashboardSection = document.getElementById('dashboard-section');
+    const tableContainer = document.getElementById('table-container');
+    const recordCountEl = document.getElementById('record-count');
+    const searchInput = document.getElementById('search-input');
+    const statusFilter = document.getElementById('status-filter');
+
+    const statTotal = document.getElementById('stat-total');
+    const statPassRate = document.getElementById('stat-pass-rate');
+    const statPassedCount = document.getElementById('stat-passed-count');
+    const statViolations = document.getElementById('stat-violations');
+    const statTerminated = document.getElementById('stat-terminated');
+
+    let currentSortColumn = 'submitted_at';
+    let currentSortAsc = false;
+    let resultsData = [];
+
+    // Check if faculty session already exists
+    function checkExistingAuth() {
+      const token = sessionStorage.getItem('faculty_token');
+      if (token) {
+        showDashboard();
+        loadResults();
+      } else {
+        showAuth();
+      }
+    }
+
+    function showAuth() {
+      authSection.classList.remove('hidden');
+      dashboardSection.classList.add('hidden');
+      logoutBtn.classList.add('hidden');
+    }
+
+    function showDashboard() {
+      authSection.classList.add('hidden');
+      dashboardSection.classList.remove('hidden');
+      logoutBtn.classList.remove('hidden');
+    }
+
+    function adminLogout() {
+      sessionStorage.removeItem('faculty_token');
+      showAuth();
+      adminPasscode.value = '';
+      authError.textContent = '';
+    }
+
+    function togglePassVisibility() {
+      const icon = document.getElementById('pass-visibility-icon');
+      if (adminPasscode.type === 'password') {
+        adminPasscode.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        adminPasscode.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+
+    // Handle authentication form submission
+    authForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      authError.textContent = '';
+      authBtn.disabled = true;
+      authBtn.textContent = 'Verifying...';
+
+      const password = adminPasscode.value.trim();
+
+      try {
+        const response = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Bypass-Tunnel-Reminder': 'true'
+          },
+          body: JSON.stringify({ password })
+        });
+
+        const data = await response.json();
+
+        if (!data.success) {
+          throw new Error(data.error || 'Authentication failed');
+        }
+
+        // Store token in session
+        sessionStorage.setItem('faculty_token', data.token);
+        showDashboard();
+        loadResults();
+
+      } catch (err) {
+        authError.textContent = err.message || 'Invalid passcode';
+      } finally {
+        authBtn.disabled = false;
+        authBtn.innerHTML = '<span>Unlock Admin Console</span><span class="material-symbols-outlined text-base">lock_open</span>';
+      }
+    });
+
+    async function loadResults() {
+      const token = sessionStorage.getItem('faculty_token');
+      if (!token) {
+        showAuth();
+        return;
+      }
+
+      try {
+        tableContainer.innerHTML = `
+          <div class="p-16 text-center text-slate-400 font-medium">
+            <span class="material-symbols-outlined animate-spin text-3xl mb-2 text-primary">progress_activity</span>
+            <p class="text-sm">Loading candidate evaluation records...</p>
+          </div>
+        `;
+
+        const response = await fetch('/api/results', {
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'x-admin-token': token,
+            'Bypass-Tunnel-Reminder': 'true',
+            'bypass-tunnel-reminder': 'true'
+          }
+        });
+
+        if (response.status === 401) {
+          // Token expired or invalid
+          adminLogout();
+          authError.textContent = 'Faculty session expired. Please re-enter passcode.';
+          return;
+        }
+
+        const data = await response.json();
+
+        if (!data.success) {
+          throw new Error(data.error || 'Failed to fetch results');
+        }
+
+        resultsData = data.results || [];
+        updateMetrics(resultsData);
+        filterAndRenderTable();
+
+      } catch (error) {
+        tableContainer.innerHTML = `
+          <div class="p-16 text-center text-rose-500">
+            <span class="material-symbols-outlined text-4xl mb-2">error</span>
+            <p class="font-bold text-base">Error loading results: ${escapeHtml(error.message)}</p>
+            <p class="text-xs text-slate-500 mt-1">Please make sure the examination server is running and try again.</p>
+          </div>
+        `;
+      }
+    }
+
+    function updateMetrics(results) {
+      const total = results.length;
+      let passedCount = 0;
+      let totalViolations = 0;
+      let terminatedCount = 0;
+
+      results.forEach(r => {
+        const percentage = Math.round((r.score / r.total_questions) * 100);
+        if (percentage >= 40 && !r.terminated) passedCount++;
+        totalViolations += (r.violation_count || 0);
+        if (r.terminated) terminatedCount++;
+      });
+
+      const passRate = total > 0 ? Math.round((passedCount / total) * 100) : 0;
+
+      statTotal.textContent = total;
+      statPassRate.textContent = `${passRate}%`;
+      statPassedCount.textContent = `${passedCount} of ${total} passed`;
+      statViolations.textContent = totalViolations;
+      statTerminated.textContent = terminatedCount;
+    }
+
+    function filterAndRenderTable() {
+      const searchTerm = (searchInput.value || '').trim().toLowerCase();
+      const statusValue = statusFilter.value;
+
+      const filtered = resultsData.filter(r => {
+        // Search filter
+        const matchName = (r.name || '').toLowerCase().includes(searchTerm);
+        const matchRoll = (r.roll_number || '').toLowerCase().includes(searchTerm);
+        if (!matchName && !matchRoll) return false;
+
+        // Status filter
+        const percentage = Math.round((r.score / r.total_questions) * 100);
+        const isPassed = percentage >= 40 && !r.terminated;
+        const isFailed = percentage < 40 && !r.terminated;
+        const isTerminated = !!r.terminated;
+
+        if (statusValue === 'passed' && !isPassed) return false;
+        if (statusValue === 'failed' && !isFailed) return false;
+        if (statusValue === 'terminated' && !isTerminated) return false;
+
+        return true;
+      });
+
+      recordCountEl.textContent = `${filtered.length} of ${resultsData.length} records`;
+
+      if (filtered.length === 0) {
+        tableContainer.innerHTML = `
+          <div class="p-16 text-center text-slate-400">
+            <span class="material-symbols-outlined text-4xl mb-2 text-slate-300">folder_open</span>
+            <p class="text-base font-semibold text-slate-700">No candidate submissions found</p>
+            <p class="text-xs text-slate-400 mt-1">Adjust your search term or wait for students to complete their exams.</p>
+          </div>
+        `;
+        return;
+      }
+
+      renderTable(filtered);
+    }
+
+    function renderTable(results) {
+      const columns = [
+        { key: 'id', label: '#' },
+        { key: 'name', label: 'Candidate Name' },
+        { key: 'roll_number', label: 'Roll No.' },
+        { key: 'score', label: 'Score' },
+        { key: 'percentage', label: 'Percentage' },
+        { key: 'violation_count', label: 'Violations' },
+        { key: 'status', label: 'Proctor Verdict' },
+        { key: 'submitted_at', label: 'Timestamp' }
+      ];
+
+      let html = '<table class="w-full text-left text-sm text-slate-700 border-collapse">';
+      
+      // Table Header (Dark navy matching main exam header)
+      html += '<thead class="bg-[#0f172a] text-slate-200 text-xs uppercase tracking-wider font-semibold select-none">';
+      html += '<tr>';
+      columns.forEach(col => {
+        let arrow = '';
+        if (currentSortColumn === col.key) {
+          arrow = currentSortAsc ? ' ▲' : ' ▼';
+        }
+        html += `<th data-column="${col.key}" class="px-5 py-3.5 cursor-pointer hover:bg-slate-800 transition-colors whitespace-nowrap">
+          <div class="flex items-center gap-1">
+            <span>${col.label}</span>
+            <span class="text-[10px] text-blue-400 font-bold">${arrow}</span>
+          </div>
+        </th>`;
+      });
+      html += '</tr></thead>';
+
+      // Table Body
+      html += '<tbody class="divide-y divide-slate-100 bg-white">';
+      results.forEach((result) => {
+        const percentage = Math.round((result.score / result.total_questions) * 100);
+        const passed = percentage >= 40 && !result.terminated;
+
+        let statusBadge = '';
+        if (result.terminated) {
+          statusBadge = '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200"><span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span>TERMINATED</span>';
+        } else if (passed) {
+          statusBadge = '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>PASSED</span>';
+        } else {
+          statusBadge = '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200"><span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>FAILED</span>';
+        }
+
+        const dateStr = result.submitted_at
+          ? new Date(result.submitted_at + 'Z').toLocaleString('en-IN', {
+              year: 'numeric', month: 'short', day: 'numeric',
+              hour: '2-digit', minute: '2-digit'
+            })
+          : '—';
+
+        const violationBadge = result.violation_count > 0
+          ? `<span class="inline-flex items-center justify-center font-bold px-2 py-0.5 rounded-lg text-xs ${result.violation_count >= 3 ? 'bg-rose-100 text-rose-800 border border-rose-200' : 'bg-amber-100 text-amber-800 border border-amber-200'}">${result.violation_count} strikes</span>`
+          : `<span class="text-slate-400 font-medium text-xs">0 strikes</span>`;
+
+        html += `<tr class="hover:bg-blue-50/40 transition-colors">
+          <td class="px-5 py-3.5 text-slate-400 font-mono text-xs">${result.id}</td>
+          <td class="px-5 py-3.5 font-bold text-slate-900">${escapeHtml(result.name)}</td>
+          <td class="px-5 py-3.5 font-mono text-xs text-slate-600">${escapeHtml(result.roll_number)}</td>
+          <td class="px-5 py-3.5 font-bold text-slate-900">${result.score} <span class="text-slate-400 font-normal text-xs">/ ${result.total_questions}</span></td>
+          <td class="px-5 py-3.5 font-bold ${passed ? 'text-emerald-600' : 'text-rose-600'}">${percentage}%</td>
+          <td class="px-5 py-3.5">${violationBadge}</td>
+          <td class="px-5 py-3.5">${statusBadge}</td>
+          <td class="px-5 py-3.5 text-xs text-slate-500 whitespace-nowrap">${dateStr}</td>
+        </tr>`;
+      });
+      html += '</tbody></table>';
+
+      tableContainer.innerHTML = html;
+
+      // Attach click listeners for sorting
+      document.querySelectorAll('#table-container th').forEach(th => {
+        th.addEventListener('click', () => {
+          const column = th.getAttribute('data-column');
+          sortByColumn(column);
+        });
+      });
+    }
+
+    function sortByColumn(column) {
+      if (currentSortColumn === column) {
+        currentSortAsc = !currentSortAsc;
+      } else {
+        currentSortColumn = column;
+        currentSortAsc = true;
+      }
+
+      resultsData.sort((a, b) => {
+        let valA, valB;
+
+        if (column === 'percentage') {
+          valA = a.score / a.total_questions;
+          valB = b.score / b.total_questions;
+        } else if (column === 'status') {
+          valA = a.terminated ? 2 : (a.score / a.total_questions >= 0.4 ? 0 : 1);
+          valB = b.terminated ? 2 : (b.score / b.total_questions >= 0.4 ? 0 : 1);
+        } else {
+          valA = a[column];
+          valB = b[column];
+        }
+
+        if (typeof valA === 'string') valA = valA.toLowerCase();
+        if (typeof valB === 'string') valB = valB.toLowerCase();
+
+        if (valA < valB) return currentSortAsc ? -1 : 1;
+        if (valA > valB) return currentSortAsc ? 1 : -1;
+        return 0;
+      });
+
+      filterAndRenderTable();
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Search and filter listeners
+    searchInput.addEventListener('input', filterAndRenderTable);
+    statusFilter.addEventListener('change', filterAndRenderTable);
+
+    // Run auth check on load
+    checkExistingAuth();
+  </script>
+</body>
+</html>

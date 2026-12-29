@@ -1,0 +1,256 @@
+/* Minimal state-based CSS for exam.js interactions */
+
+.hidden {
+  display: none !important;
+}
+
+/* Violation Alert visibility & animation */
+#violation-alert {
+  transform: translate(-50%, -20px);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#violation-alert.show {
+  opacity: 1 !important;
+  transform: translate(-50%, 0) !important;
+}
+
+/* Timer warning animation */
+.warning {
+  color: #ef4444 !important; /* Tailwind text-red-500 */
+  animation: pulse-red 1s infinite;
+}
+
+@keyframes pulse-red {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.8; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Violation Danger State */
+.danger {
+  background-color: #fef2f2 !important; /* Tailwind bg-red-50 */
+  border-color: #ef4444 !important; /* Tailwind border-red-500 */
+  color: #b91c1c !important; /* Tailwind text-red-700 */
+}
+
+/* Webcam Status & Face Detection border cues */
+.webcam-container {
+  transition: all 0.25s ease-in-out;
+}
+.webcam-container.face-ok {
+  border-color: #10b981 !important; /* emerald-500 */
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25) !important;
+}
+.webcam-container.face-lost {
+  border-color: #f59e0b !important; /* amber-500 */
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.3) !important;
+  animation: pulse-amber 1.2s infinite;
+}
+.webcam-container.face-multi {
+  border-color: #ef4444 !important; /* red-500 */
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.35) !important;
+  animation: pulse-red 0.8s infinite;
+}
+
+@keyframes pulse-amber {
+  0% { opacity: 1; }
+  50% { opacity: 0.75; }
+  100% { opacity: 1; }
+}
+
+/* Mobile tap-to-enlarge modal state */
+@media (max-width: 767px) {
+  #webcam-container.enlarged {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 88vw !important;
+    max-width: 340px !important;
+    height: auto !important;
+    aspect-ratio: 4/3 !important;
+    z-index: 60 !important;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75) !important;
+    border-width: 3px !important;
+  }
+  #webcam-container.enlarged::after {
+    content: "Tap anywhere to minimize";
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.75);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 9999px;
+    pointer-events: none;
+  }
+}
+
+/* Webcam Status text colors */
+.webcam-status.success {
+  color: #34d399 !important; /* emerald-400 */
+}
+.webcam-status.error {
+  color: #f87171 !important; /* red-400 */
+  font-weight: bold;
+}
+.webcam-status.warning {
+  color: #fbbf24 !important; /* amber-400 */
+}
+
+/* Option Label selection state */
+.option-label {
+  display: flex;
+  align-items: center;
+  padding: 0.95rem 1.15rem;
+  min-height: 52px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  background-color: #ffffff;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.option-label:active {
+  transform: scale(0.99);
+}
+
+.option-label input[type="radio"] {
+  margin-right: 0.85rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: #2563eb;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.option-label:hover {
+  background-color: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.option-label.selected {
+  background-color: #eff6ff;
+  border-color: #2563eb;
+  color: #1d4ed8;
+  font-weight: 600;
+  box-shadow: 0 0 0 1.5px #2563eb, 0 4px 6px -1px rgba(37, 99, 235, 0.1);
+}
+
+/* Mirror webcam for natural selfie look */
+#webcam {
+  transform: scaleX(-1);
+  object-fit: cover;
+}
+
+/* Hide scrollbars for horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Palette Button states */
+.palette-btn {
+  width: 2.4rem;
+  height: 2.4rem;
+  min-width: 2.4rem;
+  border-radius: 9999px;
+  border: 1.5px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #334155;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (min-width: 768px) {
+  .palette-btn {
+    width: 100%;
+    height: auto;
+    min-width: 0;
+    aspect-ratio: 1;
+    border-radius: 0.625rem;
+  }
+}
+
+.palette-btn:hover {
+  background-color: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+.palette-btn:active {
+  transform: scale(0.92);
+}
+
+.palette-btn.answered {
+  background-color: #10b981 !important; /* emerald-500 */
+  border-color: #059669 !important; /* emerald-600 */
+  color: #ffffff !important;
+}
+
+.palette-btn.current {
+  background-color: #2563eb !important; /* blue-600 */
+  border-color: #1d4ed8 !important; /* blue-700 */
+  color: #ffffff !important;
+  box-shadow: 0 0 0 3px #bfdbfe; /* ring-blue-200 */
+  transform: scale(1.05);
+}
+
+/* Result rows layout (exam.js creates these) */
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+.result-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.result-row .label {
+  font-weight: 500;
+  color: #6b7280; /* gray-500 */
+}
+.result-row .value {
+  font-weight: 600;
+  color: #111827; /* gray-900 */
+}
+
+/* Result Badges */
+.result-badge {
+  display: inline-block;
+  padding: 0.5rem 1.5rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+.result-badge.passed {
+  background-color: #dcfce7; /* green-100 */
+  color: #166534; /* green-800 */
+  border: 2px solid #86efac; /* green-300 */
+}
+.result-badge.failed,
+.result-badge.terminated {
+  background-color: #fee2e2; /* red-100 */
+  color: #991b1b; /* red-800 */
+  border: 2px solid #fca5a5; /* red-300 */
+}

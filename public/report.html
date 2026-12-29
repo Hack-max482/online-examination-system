@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Examination System — Complete Project Report</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+        :root {
+            --primary: #1e40af;
+            --primary-light: #3b82f6;
+            --bg: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --code-bg: #f8fafc;
+            --accent: #0f172a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            font-size: 11pt;
+            line-height: 1.7;
+            padding: 0;
+        }
+
+        /* Print styles */
+        @media print {
+            body { padding: 0; font-size: 10.5pt; }
+            .no-print { display: none !important; }
+            .page-break { page-break-before: always; }
+            h1, h2, h3 { page-break-after: avoid; }
+            pre, table, .info-box { page-break-inside: avoid; }
+            .cover-page { height: 100vh; page-break-after: always; }
+        }
+
+        @media screen {
+            body { max-width: 850px; margin: 0 auto; padding: 40px 30px; }
+        }
+
+        /* Print button */
+        .print-bar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: linear-gradient(135deg, #0f172a, #1e3a5f);
+            color: white; padding: 14px 24px;
+            display: flex; align-items: center; justify-content: space-between;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        .print-bar span { font-weight: 600; font-size: 14px; }
+        .print-btn {
+            background: #3b82f6; color: white; border: none; padding: 10px 28px;
+            border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer;
+            transition: all 0.2s;
+        }
+        .print-btn:hover { background: #2563eb; transform: scale(1.02); }
+
+        @media screen {
+            body { padding-top: 80px; }
+        }
+
+        /* Cover page */
+        .cover-page {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; padding: 60px 40px; min-height: 90vh;
+            border: 3px solid var(--accent);
+            border-radius: 4px;
+            margin-bottom: 40px;
+        }
+        .cover-page .institution { font-size: 13pt; font-weight: 600; color: var(--text-light); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 30px; }
+        .cover-page .title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 28pt; font-weight: 800; color: var(--accent); line-height: 1.2; margin-bottom: 10px; }
+        .cover-page .subtitle { font-size: 14pt; color: var(--primary); font-weight: 600; margin-bottom: 50px; }
+        .cover-page .meta-table { text-align: left; margin: 0 auto; border-collapse: collapse; font-size: 11pt; }
+        .cover-page .meta-table td { padding: 8px 20px; border-bottom: 1px solid var(--border); }
+        .cover-page .meta-table td:first-child { font-weight: 600; color: var(--text-light); }
+        .cover-page .year { font-size: 12pt; color: var(--text-light); margin-top: 50px; font-weight: 500; }
+
+        /* Headings */
+        h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 22pt; font-weight: 800; color: var(--accent);
+            border-bottom: 3px solid var(--primary); padding-bottom: 8px;
+            margin: 50px 0 20px 0;
+        }
+        h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 15pt; font-weight: 700; color: var(--primary);
+            margin: 35px 0 14px 0;
+            padding-left: 14px;
+            border-left: 4px solid var(--primary-light);
+        }
+        h3 {
+            font-size: 12pt; font-weight: 700; color: var(--text);
+            margin: 24px 0 10px 0;
+        }
+
+        p { margin-bottom: 12px; text-align: justify; }
+
+        /* Code blocks */
+        pre {
+            background: var(--code-bg); border: 1px solid var(--border);
+            border-radius: 8px; padding: 16px 20px; margin: 14px 0 18px 0;
+            overflow-x: auto; font-size: 9.5pt; line-height: 1.6;
+        }
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9.5pt;
+        }
+        p code, li code, td code {
+            background: #f1f5f9; padding: 2px 6px; border-radius: 4px;
+            font-size: 9pt; color: #be185d;
+        }
+
+        /* Tables */
+        table {
+            width: 100%; border-collapse: collapse; margin: 14px 0 20px 0;
+            font-size: 10pt;
+        }
+        th {
+            background: var(--accent); color: white;
+            padding: 10px 14px; text-align: left; font-weight: 600;
+            font-size: 9pt; text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        td {
+            padding: 9px 14px; border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+        tr:nth-child(even) { background: #f8fafc; }
+
+        /* Info boxes */
+        .info-box {
+            border-left: 4px solid; border-radius: 0 8px 8px 0;
+            padding: 14px 18px; margin: 16px 0;
+            font-size: 10pt;
+        }
+        .info-box.note { border-color: #3b82f6; background: #eff6ff; }
+        .info-box.important { border-color: #f59e0b; background: #fffbeb; }
+        .info-box.security { border-color: #ef4444; background: #fef2f2; }
+        .info-box strong { display: block; margin-bottom: 4px; font-size: 9pt; text-transform: uppercase; letter-spacing: 0.5px; }
+
+        /* Lists */
+        ul, ol { margin: 8px 0 14px 24px; }
+        li { margin-bottom: 6px; }
+
+        /* Diagram containers */
+        .diagram {
+            text-align: center; margin: 20px 0; padding: 20px;
+            background: #f8fafc; border: 1px solid var(--border); border-radius: 8px;
+        }
+        .diagram pre { background: none; border: none; text-align: left; display: inline-block; font-size: 9pt; }
+
+        /* Flow arrows */
+        .flow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 14px 0; font-size: 10pt; }
+        .flow .step { background: #eff6ff; border: 1px solid #bfdbfe; padding: 6px 12px; border-radius: 8px; font-weight: 500; }
+        .flow .arrow { color: var(--primary); font-weight: bold; }
+
+        .toc { margin: 20px 0; }
+        .toc a { color: var(--primary); text-decoration: none; }
+        .toc li { margin-bottom: 4px; }
+
+        hr { border: none; border-top: 1px solid var(--border); margin: 30px 0; }
+    </style>
+</head>
+<body>
+
+<!-- Print Button Bar -->
+<div class="print-bar no-print">
+    <span>📄 Project Report — Ready to save as PDF</span>
+    <button class="print-btn" onclick="window.print()">⬇ Save as PDF (Ctrl+P)</button>
+</div>
+
+<!-- ============================================ -->
+<!-- COVER PAGE -->
+<!-- ============================================ -->
+<div class="cover-page">
+    <div class="institution">Department of Computer Engineering</div>
+    <div class="title">Online Examination System<br>with Webcam Proctoring</div>
+    <div class="subtitle">Microproject Report</div>
+
+    <table class="meta-table">
+        <tr><td>Subject</td><td>Web-Based Application Development</td></tr>
+        <tr><td>Course</td><td>Diploma in Computer Engineering</td></tr>
+        <tr><td>Technology</td><td>Node.js, Express.js, SQLite, JavaScript, MediaPipe</td></tr>
+        <tr><td>Total Source Files</td><td>6 files (2,780 lines of code)</td></tr>
+        <tr><td>External Dependencies</td><td>2 npm packages (Express, sql.js)</td></tr>
+    </table>
+
+    <div class="year">Academic Year 2026–2027</div>
+</div>
+
+<!-- ============================================ -->
+<!-- TABLE OF CONTENTS -->
+<!-- ============================================ -->
+<div class="page-break"></div>
+<h1>Table of Contents</h1>
+<ol class="toc" style="font-size:11pt; line-height:2.2;">
+    <li><strong>Part 1 — Foundation</strong>
+        <ol>
+            <li>Planning &amp; Requirement Analysis</li>
+            <li>Technology Stack — Why We Chose Each Tool</li>
+            <li>Project Setup &amp; Folder Structure</li>
+            <li>Database Design &amp; Implementation (<code>db.js</code>)</li>
+            <li>Backend API Server (<code>server.js</code>)</li>
+        </ol>
+    </li>
+    <li><strong>Part 2 — Frontend &amp; Exam Engine</strong>
+        <ol start="6">
+            <li>Frontend UI Architecture (<code>index.html</code>)</li>
+            <li>Exam Engine — Questions, Navigation &amp; Timer (<code>exam.js</code>)</li>
+        </ol>
+    </li>
+    <li><strong>Part 3 — AI Proctoring &amp; Security</strong>
+        <ol start="8">
+            <li>Webcam AI Proctoring — Face Detection with MediaPipe</li>
+            <li>Violation System &amp; Auto-Termination</li>
+            <li>Security Measures</li>
+        </ol>
+    </li>
+    <li><strong>Part 4 — Admin, PDF &amp; Deployment</strong>
+        <ol start="11">
+            <li>Faculty Admin Dashboard (<code>admin.html</code>)</li>
+            <li>PDF Certificate Generation (jsPDF)</li>
+            <li>Deployment &amp; Remote Access (SSH Tunneling)</li>
+            <li>Mobile Optimization</li>
+            <li>Problems Faced &amp; Solutions</li>
+            <li>Conclusion &amp; Future Enhancements</li>
+        </ol>
+    </li>
+</ol>
+
+<!-- ============================================ -->
+<!-- CHAPTER 1 -->
+<!-- ============================================ -->
+<div class="page-break"></div>
+<h1>Chapter 1: Planning &amp; Requirement Analysis</h1>
+
+<h2>1.1 Problem Statement</h2>
+<p>In traditional offline examinations, educational institutions require physical exam halls, printed question papers, invigilators (faculty members watching students), manual answer checking, and manual result compilation. This process is time-consuming, resource-intensive, and cannot be conducted remotely.</p>
+<p>Our project automates the entire examination process: the "exam hall" is the student's browser, the "invigilator" is an AI face detection model, answers are checked instantly by the server, and results are compiled automatically in a dashboard.</p>
+
+<h2>1.2 Project Objectives</h2>
+<ol>
+    <li>Develop a web-based MCQ examination system accessible from any device with a browser</li>
+    <li>Implement AI-powered webcam proctoring using face detection to prevent cheating</li>
+    <li>Ensure answer security by performing grading on the server side (never exposing correct answers to the browser)</li>
+    <li>Provide instant results with a downloadable PDF certificate</li>
+    <li>Build a password-protected faculty dashboard for viewing all results and violation reports</li>
+    <li>Make the application mobile-responsive for smartphone access</li>
+</ol>
+
+<h2>1.3 Users of the System</h2>
+<table>
+    <tr><th>User Type</th><th>Actions</th><th>Access</th></tr>
+    <tr><td><strong>Student</strong></td><td>Login, take exam, view result, download PDF</td><td>Public URL (<code>/</code>)</td></tr>
+    <tr><td><strong>Faculty (Admin)</strong></td><td>Login with passcode, view all results, search/filter, sign out</td><td>Protected URL (<code>/admin.html</code>)</td></tr>
+</table>
+
+<h2>1.4 Feature List</h2>
+<table>
+    <tr><th>#</th><th>Feature</th><th>Description</th></tr>
+    <tr><td>1</td><td>Student Login</td><td>Name + Roll Number identification</td></tr>
+    <tr><td>2</td><td>Pre-Exam Rules Warning</td><td>Modal with 4 anti-cheating rules + confirmation checkbox</td></tr>
+    <tr><td>3</td><td>MCQ Display</td><td>10 questions shown one at a time with 4 options each</td></tr>
+    <tr><td>4</td><td>Question Navigation</td><td>Previous/Next buttons + clickable palette (Q1–Q10)</td></tr>
+    <tr><td>5</td><td>Countdown Timer</td><td>15-minute timer with auto-submit at zero</td></tr>
+    <tr><td>6</td><td>Live Webcam Feed</td><td>Camera preview with face-alignment oval guide</td></tr>
+    <tr><td>7</td><td>AI Face Detection</td><td>Google MediaPipe detects missing face / multiple faces</td></tr>
+    <tr><td>8</td><td>Tab Switch Detection</td><td>Page Visibility API detects tab switches</td></tr>
+    <tr><td>9</td><td>Violation Tracking</td><td>Counts violations with exact reasons and timestamps</td></tr>
+    <tr><td>10</td><td>Auto-Termination</td><td>Exam ends after 3 violations</td></tr>
+    <tr><td>11</td><td>Server-Side Grading</td><td>Answers checked on server, never sent to browser</td></tr>
+    <tr><td>12</td><td>Result Display</td><td>Score, percentage, pass/fail, violation audit log</td></tr>
+    <tr><td>13</td><td>PDF Certificate</td><td>Downloadable scorecard generated with jsPDF</td></tr>
+    <tr><td>14</td><td>Faculty Dashboard</td><td>Passcode-locked page with KPI cards and data table</td></tr>
+    <tr><td>15</td><td>Search &amp; Filter</td><td>Filter by name, roll number, or status</td></tr>
+    <tr><td>16</td><td>Mobile Responsive</td><td>Touch-optimized layout with tap-to-enlarge webcam</td></tr>
+</table>
+
+<!-- ============================================ -->
+<!-- CHAPTER 2 -->
+<!-- ============================================ -->
+<div class="page-break"></div>
+<h1>Chapter 2: Technology Stack</h1>
+
+<h2>2.1 Why Node.js?</h2>
+<p><strong>Node.js</strong> is a runtime environment that allows JavaScript to run outside the browser, on a server. It uses Google's V8 engine (the same engine inside Chrome). We chose Node.js because it allows us to use the same language (JavaScript) on both the frontend and backend, eliminating the need to learn a separate server-side language like PHP or Java.</p>
+
+<h2>2.2 Why Express.js?</h2>
+<p><strong>Express.js</strong> is a lightweight web framework for Node.js that simplifies handling HTTP requests. Without Express, we would need to manually parse URLs, request bodies, and headers. Express provides a clean, declarative routing system:</p>
+<pre><code>// Without Express (raw Node.js) — complex and verbose
+const http = require('http');
+const server = http.createServer((req, res) => {
+    if (req.url === '/api/login' && req.method === 'POST') {
+        let body = '';
+        req.on('data', chunk => body += chunk);
+        req.on('end', () => { /* handle login */ });
+    }
+});
+
+// With Express — clean and simple
+const app = express();
+app.post('/api/login', (req, res) => {
+    const data = req.body;  // Already parsed automatically
+    res.json({ success: true });
+});</code></pre>
+
+<h2>2.3 Why SQLite via sql.js?</h2>
+<p><strong>SQLite</strong> is a lightweight, file-based database. Unlike MySQL or PostgreSQL, it doesn't require installing a separate database server — the entire database is stored in a single file (<code>exam_system.db</code>, 24 KB).</p>
+<p>We used <strong>sql.js</strong> instead of the more common <code>better-sqlite3</code> because:</p>
+<ul>
+    <li><code>better-sqlite3</code> is a native C++ module that requires Visual Studio Build Tools to compile on Windows</li>
+    <li><code>sql.js</code> is a pure JavaScript port of SQLite compiled via Emscripten — it works on any machine without build tools</li>
+    <li>Trade-off: sql.js is slightly slower, but for 10 questions and a few dozen students, performance is not a concern</li>
+</ul>
+
+<h2>2.4 Why Google MediaPipe?</h2>
+<p><strong>MediaPipe</strong> is Google's framework for building AI/ML pipelines. Its Face Detection model:</p>
+<ul>
+    <li>Runs <strong>entirely in the browser</strong> using WebGL (GPU acceleration) — no server-side GPU needed</li>
+    <li>Was trained on millions of face images by Google researchers</li>
+    <li>Can process a video frame in 20–50 milliseconds (real-time)</li>
+    <li>Detects faces at various angles, lighting conditions, and distances</li>
+</ul>
+
+<h2>2.5 Why Tailwind CSS?</h2>
+<p><strong>Tailwind CSS</strong> is a utility-first CSS framework where you apply styles using small classes directly in HTML (e.g., <code>bg-blue-600 text-white px-4 py-2 rounded-xl</code>) instead of writing separate CSS files. This speeds up development significantly.</p>
+
+<h2>2.6 Why jsPDF?</h2>
+<p><strong>jsPDF</strong> creates PDF documents entirely in the browser. No server call is needed — the student's device generates the PDF locally.</p>
+
+<h2>2.7 Complete Technology Stack</h2>
+<table>
+    <tr><th>Layer</th><th>Technology</th><th>Purpose</th></tr>
+    <tr><td>Backend Runtime</td><td>Node.js (v18+)</td><td>Run JavaScript on the server</td></tr>
+    <tr><td>Web Framework</td><td>Express.js 4.18</td><td>Handle HTTP requests and API routing</td></tr>
+    <tr><td>Database</td><td>SQLite via sql.js 1.10</td><td>Store students, questions, and results</td></tr>
+    <tr><td>Frontend Styling</td><td>Tailwind CSS (CDN)</td><td>Utility-first responsive styling</td></tr>
+    <tr><td>Client Logic</td><td>Vanilla JavaScript (ES6+)</td><td>Exam engine, proctoring, UI interactions</td></tr>
+    <tr><td>AI/ML Model</td><td>Google MediaPipe Face Detection</td><td>Real-time face detection in the browser</td></tr>
+    <tr><td>PDF Generation</td><td>jsPDF 2.5</td><td>Client-side PDF certificate creation</td></tr>
+    <tr><td>Icons</td><td>Google Material Symbols</td><td>Consistent iconography across the UI</td></tr>
+    <tr><td>Typography</td><td>Plus Jakarta Sans + Inter</td><td>Modern, readable fonts</td></tr>
+</table>
+
+<!-- ============================================ -->
+<!-- CHAPTER 3 -->
+<!-- ============================================ -->
+<div class="page-break"></div>
+<h1>Chapter 3: Project Setup &amp; Folder Structure</h1>
+
+<h2>3.1 The <code>package.json</code> File</h2>
+<p>Every Node.js project starts with a <code>package.json</code> file that defines the project metadata and dependencies:</p>
+<pre><code>{
+  "name": "online-examination-system",
+  "version": "1.0.0",
+  "description": "Online Examination System with Webcam Proctoring",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "sql.js": "^1.10.0"
+  }
+}</code></pre>
+
+<p><strong>Field explanations:</strong></p>
+<ul>
+    <li><code>"main": "server.js"</code> — The entry point file that runs when the application starts</li>
+    <li><code>"scripts" → "start"</code> — Typing <code>npm start</code> runs <code>node server.js</code></li>
+    <li><code>"dependencies"</code> — Only 2 external packages needed for the entire project</li>
+    <li><code>"^4.18.2"</code> — The caret means "any compatible version" (4.x.x)</li>
+</ul>
+
+<h2>3.2 Installation</h2>
+<p>Running <code>npm install</code> downloads Express, sql.js, and their sub-dependencies (~60 packages total) into the <code>node_modules/</code> folder and creates <code>package-lock.json</code> for version reproducibility.</p>
+
+<h2>3.3 Folder Structure</h2>
+<pre><code>online-examination-system/
+│
+├── package.json           ← Project metadata and dependency list
+├── package-lock.json      ← Exact dependency versions (auto-generated)
+├── node_modules/          ← Downloaded packages (auto-generated)
+│
+├── server.js              ← Backend: Express server + 5 API routes (307 lines)
+├── db.js                  ← Database: Schema + seed data (235 lines)
+├── exam_system.db         ← SQLite database file (auto-created, 24 KB)
+│
+└── public/                ← Frontend: Served as static files
+    ├── index.html         ← Student portal: login + exam + result (369 lines)
+    ├── admin.html         ← Faculty admin dashboard (589 lines)
+    ├── exam.js            ← Client logic: exam + proctoring + PDF (1,023 lines)
+    └── style.css          ← Custom animations and states (257 lines)</code></pre>
+
+<p><strong>Why a <code>public/</code> folder?</strong> Express has a "static file serving" feature. The line <code>app.use(express.static('public'))</code> tells Express: "Serve any file inside <code>public/</code> directly when requested." So <code>http://localhost:3000/index.html</code> serves <code>public/index.html</code>.</p>
+
+<h2>3.4 Source Code Statistics</h2>
+<table>
+    <tr><th>File</th><th>Lines</th><th>Size</th><th>Purpose</th></tr>
+    <tr><td><code>exam.js</code></td><td>1,023</td><td>33.5 KB</td><td>Client-side exam engine + proctoring + PDF</td></tr>
+    <tr><td><code>admin.html</code></td><td>589</td><td>25.2 KB</td><td>Faculty admin dashboard</td></tr>
+    <tr><td><code>index.html</code></td><td>369</td><td>20.0 KB</td><td>Student portal (login + exam + result)</td></tr>
+    <tr><td><code>server.js</code></td><td>307</td><td>10.2 KB</td><td>Backend server and API endpoints</td></tr>
+    <tr><td><code>style.css</code></td><td>257</td><td>5.8 KB</td><td>Custom styles, animations, mobile</td></tr>
+    <tr><td><code>db.js</code></td><td>235</td><td>6.7 KB</td><td>Database schema and seed data</td></tr>
+    <tr><td><strong>Total</strong></td><td><strong>2,780</strong></td><td><strong>101.4 KB</strong></td><td></td></tr>
+</table>
+
+<!-- ============================================ -->
+<!-- CHAPTER 4 -->
+<!-- ============================================ -->
+<div class="page-break"></div>
+<h1>Chapter 4: Database Design &amp; Implementation (<code>db.js</code>)</h1>
+
+<h2>4.1 Database Schema</h2>
+<p>Our application uses three tables with a foreign key relationship between <code>results</code> and <code>students</code>:</p>
+
+<div class="diagram">
+<pre><code>┌─────────────────────┐        ┌─────────────────────────┐        ┌─────────────────────────┐
+│     students        │        │       questions          │        │       results            │
+├─────────────────────┤        ├─────────────────────────┤        ├─────────────────────────┤
+│ id          PK, AI  │◄──────┐│ id            PK, AI    │        │ id             PK, AI   │
+│ name        TEXT NN  │       ││ question_text TEXT NN    │        │ student_id     FK NN    │──┐
+│ roll_number TEXT UNQ │       ││ option_a      TEXT NN    │        │ score          INT NN   │  │
+│ created_at  DATETIME │       ││ option_b      TEXT NN    │        │ total_questions INT NN  │  │
+└─────────────────────┘       ││ option_c      TEXT NN    │        │ violation_count INT     │  │
+                              ││ option_d      TEXT NN    │        │ terminated     INT      │  │
+    PK = Primary Key          ││ correct_answer TEXT CHK  │        │ submitted_at   DATETIME │  │
+    AI = Auto Increment       │└─────────────────────────┘        └─────────────────────────┘  │
+    NN = Not Null             │                                                                 │
+    UNQ = Unique              └─────────────────────── FOREIGN KEY (student_id) ───────────────┘
+    CHK = Check Constraint
+    FK = Foreign Key</code></pre>
+</div>
+
+<h2>4.2 Table: <code>students</code></h2>
+<pre><code>CREATE TABLE IF NOT EXISTS students (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    name          TEXT    NOT NULL,
+    roll_number   TEXT    NOT NULL UNIQUE,
+    created_at    DATETIME DEFAULT CURRENT_TIMESTAMP
+);</code></pre>
+
+<p><strong>Column-by-column explanation:</strong></p>
+<ul>
+    <li><code>id INTEGER PRIMARY KEY AUTOINCREMENT</code> — A unique number automatically assigned (1, 2, 3, ...). This is the internal identifier for each student.</li>
+    <li><code>name TEXT NOT NULL</code> — Student's full name. <code>NOT NULL</code> prevents empty entries.</li>
+    <li><code>roll_number TEXT NOT NULL UNIQUE</code> — <code>UNIQUE</code> ensures no two students can register with the same roll number. We use TEXT (not INTEGER) because roll numbers may contain letters or leading zeros.</li>
+    <li><code>created_at DATETIME DEFAULT CURRENT_TIMESTAMP</code> — SQLite automatically fills this with the registration date and time.</li>
+</ul>
+
+<h2>4.3 Table: <code>questions</code></h2>
+<pre><code>CREATE TABLE IF NOT EXISTS questions (
+    id              INTEGER PRIMARY KEY AUTOINCREMENT,
+    question_text   TEXT NOT NULL,
+    option_a        TEXT NOT NULL,
+    option_b        TEXT NOT NULL,
+    option_c        TEXT NOT NULL,
+    option_d        TEXT NOT NULL,
+    correct_answer  TEXT NOT NULL CHECK(correct_answer IN ('A', 'B', 'C', 'D'))
+);</code></pre>
+
+<p>The <code>CHECK</code> constraint on <code>correct_answer</code> ensures only valid values ('A', 'B', 'C', or 'D') can be stored. Any other value will be rejected by the database.</p>
+
+<h2>4.4 Table: <code>results</code></h2>
+<pre><code>CREATE TABLE IF NOT EXISTS results (
+    id              INTEGER PRIMARY KEY AUTOINCREMENT,
+    student_id      INTEGER NOT NULL,
+    score           INTEGER NOT NULL,
+    total_questions INTEGER NOT NULL,
+    violation_count INTEGER DEFAULT 0,
+    terminated      INTEGER DEFAULT 0,
+    submitted_at    DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (student_id) REFERENCES students(id)
+);</code></pre>
+
+<p>The <code>FOREIGN KEY</code> creates a relationship: the value in <code>student_id</code> must correspond to a valid <code>id</code> in the <code>students</code> table. This prevents orphaned results (results that don't belong to any student). The <code>terminated</code> column uses INTEGER (0 or 1) because SQLite has no native BOOLEAN type.</p>
+
+<h2>4.5 Database Initialization Process</h2>
+<p>The <code>initializeDatabase()</code> function follows this sequence:</p>
+<ol>
+    <li>Load the sql.js WebAssembly engine (asynchronous operation)</li>
+    <li>Check if <code>exam_system.db</code> file exists on disk</li>
+    <li>If yes → load it into memory; if no → create a new empty database</li>
+    <li>Run <code>CREATE TABLE IF NOT EXISTS</code> for all 3 tables (safe to run multiple times)</li>
+    <li>Check if questions are already seeded: <code>SELECT COUNT(*) FROM questions</code></li>
+    <li>If count is 0 → insert 10 sample MCQ questions</li>
+    <li>Save the database to disk</li>
+</ol>
+
+<p>This design is <strong>idempotent</strong> — the initialization can run any number of times without creating duplicates or errors.</p>
+
+<h2>4.6 Persistence Model</h2>
+<p>sql.js keeps the database in memory (RAM). After every write operation (INSERT, UPDATE, DELETE), we call <code>saveDatabase()</code> which exports the in-memory database as a byte array and writes it to <code>exam_system.db</code> on disk:</p>
+<pre><code>function saveDatabase() {
+    const data = db.export();          // Export as Uint8Array
+    const buffer = Buffer.from(data);  // Convert to Node.js Buffer
+    fs.writeFileSync(DB_PATH, buffer); // Write to exam_system.db
+}</code></pre>
+
+<!-- ============================================ -->
+<!-- CHAPTER 5 -->
+<!-- ============================================ -->
+<div class="page-break"></div>
+<h1>Chapter 5: Backend API Server (<code>server.js</code>)</h1>
+
+<h2>5.1 How HTTP Requests Work</h2>
+<p>When a browser visits <code>http://localhost:3000</code>, it sends an HTTP request. The server processes it and sends back an HTTP response. Our server handles two types of requests:</p>
+<ul>
+    <li><strong>Static file requests</strong> — Browser asks for HTML/CSS/JS files → Express serves them from the <code>public/</code> folder</li>
+    <li><strong>API requests</strong> — JavaScript in the browser calls our API endpoints → Express runs the handler function and returns JSON data</li>
+</ul>
+
+<h2>5.2 Middleware</h2>
+<p>Middleware functions run on <strong>every</strong> incoming request before the route handler:</p>
+
+<h3>JSON Body Parser</h3>
+<pre><code>app.use(express.json());</code></pre>
+<p>Automatically converts raw JSON text in POST request bodies into JavaScript objects. Without this, <code>req.body</code> would be <code>undefined</code>.</p>
+
+<h3>CORS Headers</h3>
+<pre><code>app.use((req, res, next) => {
+    res.header('Access-Control-Allow-Origin', '*');
+    res.header('Access-Control-Allow-Headers', 'Content-Type, Authorization, ...');
+    res.header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    next();
+});</code></pre>
+<p><strong>CORS</strong> (Cross-Origin Resource Sharing) is a browser security policy that blocks JavaScript from making requests to a different domain. Our middleware explicitly allows requests from any origin (<code>*</code>).</p>
+
+<h2>5.3 API Endpoints</h2>
+
+<table>
+    <tr><th>Endpoint</th><th>Method</th><th>Purpose</th><th>Auth Required</th></tr>
+    <tr><td><code>/api/login</code></td><td>POST</td><td>Register or authenticate a student</td><td>No</td></tr>
+    <tr><td><code>/api/questions</code></td><td>GET</td><td>Fetch exam questions (without correct answers)</td><td>No</td></tr>
+    <tr><td><code>/api/submit</code></td><td>POST</td><td>Submit answers for server-side grading</td><td>No</td></tr>
+    <tr><td><code>/api/admin/login</code></td><td>POST</td><td>Verify faculty passcode</td><td>No</td></tr>
+    <tr><td><code>/api/results</code></td><td>GET</td><td>Fetch all student results</td><td><strong>Yes</strong> (token)</td></tr>
+</table>
+
+<h3>Endpoint 1: Student Login (<code>POST /api/login</code>)</h3>
+<p><strong>Input:</strong> <code>{ "name": "Rahul", "rollNumber": "2201" }</code></p>
+<p><strong>Process:</strong></p>
+<ol>
+    <li>Validate that both fields are provided (return 400 Bad Request if not)</li>
+    <li>Query database: <code>SELECT ... WHERE roll_number = ?</code> (parameterized query prevents SQL injection)</li>
+    <li>If student exists → return their existing record</li>
+    <li>If student doesn't exist → <code>INSERT</code> new record and return it</li>
+</ol>
+<p><strong>Output:</strong> <code>{ "success": true, "studentId": 1, "name": "Rahul", "rollNumber": "2201" }</code></p>
+
+<h3>Endpoint 2: Get Questions (<code>GET /api/questions</code>)</h3>
+<pre><code>const questions = queryAll(`
+    SELECT id, question_text, option_a, option_b, option_c, option_d
+    FROM questions ORDER BY id
+`);
+// ⚠️ correct_answer is NOT selected — never sent to the browser</code></pre>
+
+<div class="info-box security">
+    <strong>🔒 Critical Security Decision</strong>
+    The <code>correct_answer</code> column is deliberately excluded from this query. If correct answers were sent to the browser, any student could open Chrome DevTools → Network tab → read all answers. By keeping answers server-side only, cheating via the browser is impossible.
+</div>
+
+<h3>Endpoint 3: Submit &amp; Grade (<code>POST /api/submit</code>)</h3>
+<p><strong>Input:</strong> <code>{ "studentId": 1, "answers": {"1":"A", "2":"C", ...}, "violationCount": 1, "terminated": false }</code></p>
+<p><strong>Grading Algorithm:</strong></p>
+<pre><code>// 1. Fetch correct answers from the database
+const questions = queryAll('SELECT id, correct_answer FROM questions');
+
+// 2. Compare each submitted answer against the correct answer
+let score = 0;
+for (const question of questions) {
+    if (answers[String(question.id)] === question.correct_answer) {
+        score++;  // Correct — increment score
+    }
+    // Unanswered questions: answers["5"] is undefined, which doesn't
+    // match any correct_answer, so it counts as wrong
+}
+
+// 3. Calculate percentage and pass/fail
+const percentage = Math.round((score / totalQuestions) * 100);
+const passed = percentage >= 40;  // 40% passing threshold</code></pre>
+
+<h3>Endpoint 4: Admin Login (<code>POST /api/admin/login</code>)</h3>
+<p>Compares the submitted password against the stored admin password. If correct, returns a session token. The password can be customized via the <code>ADMIN_PASSWORD</code> environment variable.</p>
+
+<h3>Endpoint 5: Get Results (<code>GET /api/results</code> — Protected)</h3>
+<p>This endpoint requires an <code>Authorization</code> header containing the admin session token. Without a valid token, it returns <code>401 Unauthorized</code>. It uses a SQL <code>JOIN</code> to combine data from the <code>results</code> and <code>students</code> tables.</p>
+
+<!-- ============================================ -->
+<!-- CHAPTER 6 -->
+<!-- ============================================ -->
+<div class="page-break"></div>
+<h1>Chapter 6: Frontend UI Architecture</h1>
+
+<h2>6.1 Single Page Application (SPA) Design</h2>
+<p>Instead of separate HTML pages (which would require page navigation and lose the webcam stream), all 4 screens exist as <code>&lt;div&gt;</code> sections in one HTML file. JavaScript shows/hides them by toggling the <code>hidden</code> CSS class:</p>
+
+<pre><code>&lt;div id="login-section"&gt;...&lt;/div&gt;          &lt;!-- Visible by default --&gt;
+&lt;div id="exam-section" class="hidden"&gt;...&lt;/div&gt;  &lt;!-- Hidden initially --&gt;
+&lt;div id="result-section" class="hidden"&gt;...&lt;/div&gt; &lt;!-- Hidden initially --&gt;
+&lt;div id="rules-modal" class="hidden"&gt;...&lt;/div&gt;   &lt;!-- Modal overlay --&gt;</code></pre>
+
+<p><strong>Screen transitions in JavaScript:</strong></p>
+<pre><code>// Login → Exam transition:
+loginSection.classList.add('hidden');
+examSection.classList.remove('hidden');
+
+// Exam → Result transition:
+examSection.classList.add('hidden');
+resultSection.classList.remove('hidden');</code></pre>
+
+<p><strong>Advantage:</strong> The webcam stream stays active continuously — no need to re-request camera permission when switching screens.</p>
+
+<h2>6.2 Complete User Flow</h2>
+<div class="flow">
+    <span class="step">Student opens page</span>
+    <span class="arrow">→</span>
+    <span class="step">Login form (name + roll)</span>
+    <span class="arrow">→</span>
+    <span class="step">Rules modal (4 rules + checkbox)</span>
+    <span class="arrow">→</span>
+    <span class="step">Camera permission</span>
+    <span class="arrow">→</span>
+    <span class="step">Exam screen (10 MCQs + timer + webcam)</span>
+    <span class="arrow">→</span>
+    <span class="step">Result screen + PDF download</span>
+</div>
+
+<!-- ============================================ -->
+<!-- CHAPTER 7 -->
+<!-- ============================================ -->
+<div class="page-break"></div>
+<h1>Chapter 7: Exam Engine (<code>exam.js</code>)</h1>
+
+<h2>7.1 Question Rendering</h2>
+<p>The <code>renderQuestion(index)</code> function dynamically creates HTML elements for each question using the DOM API (<code>document.createElement()</code>). This is necessary because questions come from the server at runtime — they aren't known when the HTML is written.</p>
+
+<pre><code>function renderQuestion(index) {
+    const question = questions[index];
+    questionText.textContent = question.question_text;
+    optionsContainer.innerHTML = '';  // Clear previous options
+    
+    const optionKeys = [
+        { key: 'A', text: question.option_a },
+        { key: 'B', text: question.option_b },
+        { key: 'C', text: question.option_c },
+        { key: 'D', text: question.option_d }
+    ];
+    
+    optionKeys.forEach((opt) => {
+        const label = document.createElement('label');
+        const radio = document.createElement('input');
+        radio.type = 'radio';
+        radio.name = 'answer';
+        radio.value = opt.key;
+        
+        // When the student selects this option:
+        radio.addEventListener('change', () => {
+            answers[question.id] = opt.key;  // Save answer
+            updatePalette();                  // Update Q1-Q10 button colors
+        });
+        
+        label.appendChild(radio);
+        label.appendChild(document.createTextNode(opt.key + '. ' + opt.text));
+        optionsContainer.appendChild(label);
+    });
+}</code></pre>
+
+<h2>7.2 Answer Tracking</h2>
+<p>Answers are stored in a simple JavaScript object:</p>
+<pre><code>let answers = {};
+// As the student answers: answers = { "1": "A", "3": "C", "5": "B", ... }
+// Keys = question IDs, Values = selected option letters
+// Unanswered questions simply don't have an entry</code></pre>
+
+<h2>7.3 Question Palette</h2>
+<p>The palette is a row of 10 numbered buttons showing progress:</p>
+<ul>
+    <li><strong>Gray</strong> (default) — Not yet answered</li>
+    <li><strong>Green</strong> (<code>.answered</code>) — Student has selected an answer</li>
+    <li><strong>Blue with ring</strong> (<code>.current</code>) — Currently viewing this question</li>
+</ul>
+
+<h2>7.4 Countdown Timer</h2>
+<pre><code>let timeRemaining = 15 * 60;  // 900 seconds
+
+timerInterval = setInterval(() => {
+    timeRemaining--;
+    
+    // Format as MM:SS
+    const mins = Math.floor(timeRemaining / 60);
+    const secs = timeRemaining % 60;
+    display.textContent = String(mins).padStart(2,'0') + ':' + String(secs).padStart(2,'0');
+    
+    // Visual warning when < 2 minutes remain (red pulsing animation)
+    if (timeRemaining <= 120) timerBox.classList.add('warning');
+    
+    // Auto-submit when timer reaches zero
+    if (timeRemaining <= 0) {
+        clearInterval(timerInterval);
+        submitExam(false);
+    }
+}, 1000);  // Runs every 1 second</code></pre>
+
+<p><code>setInterval()</code> calls a function repeatedly at the specified interval (1000ms = 1 second). <code>clearInterval()</code> stops it. <code>padStart(2, '0')</code> pads numbers with leading zeros (e.g., 5 → "05").</p>
+
+<!-- ============================================ -->
+<!-- CHAPTER 8 -->
+<!-- ============================================ -->
+<div class="page-break"></div>
+<h1>Chapter 8: Webcam AI Proctoring</h1>
+
+<p>This is the most technically sophisticated component of the project.</p>
+
+<h2>8.1 What is Face Detection?</h2>
+<p>Face detection is a computer vision task where an AI model analyzes an image and identifies the locations and count of human faces. Our system uses this to verify that:</p>
+<ul>
+    <li>The student is present (face count = 1)</li>
+    <li>No one else is helping (face count ≠ 2+)</li>
+    <li>The student hasn't left (face count ≠ 0 for extended periods)</li>
+</ul>
+
+<h2>8.2 Webcam Initialization</h2>
+<pre><code>// Request camera access from the browser
+webcamStream = await navigator.mediaDevices.getUserMedia({
+    video: {
+        width: 320, height: 240,   // Resolution
+        facingMode: 'user'          // Front camera (selfie)
+    },
+    audio: false  // No microphone needed
+});
+
+// Connect the stream to the HTML &lt;video&gt; element
+webcamVideo.srcObject = webcamStream;</code></pre>
+
+<p><code>navigator.mediaDevices.getUserMedia()</code> is a Web API that triggers the browser's camera permission popup. If the user clicks "Allow," it returns a <code>MediaStream</code> object. If denied, the exam cannot proceed — camera access is mandatory.</p>
+
+<h2>8.3 MediaPipe Model Configuration</h2>
+<pre><code>faceDetector = new FaceDetection({
+    locateFile: (file) =>
+        `https://cdn.jsdelivr.net/npm/@mediapipe/face_detection@0.4/${file}`
+});
+
+faceDetector.setOptions({
+    modelSelection: 0,           // 0 = short-range (up to 2m, optimized for webcam)
+    minDetectionConfidence: 0.5  // 50% confidence threshold
+});</code></pre>
+
+<p>The <code>locateFile</code> function tells MediaPipe where to download its model weights and WebAssembly files from the CDN. The <code>modelSelection: 0</code> selects the short-range model optimized for selfie-distance webcam use.</p>
+
+<h2>8.4 The Detection Loop</h2>
+<pre><code>async function runDetectionLoop() {
+    if (!examActive || isDetecting) return;
+    isDetecting = true;  // Lock to prevent overlapping calls
+    
+    // Send the current video frame to the AI model
+    await faceDetector.send({ image: webcamVideo });
+    
+    isDetecting = false;  // Release lock
+    
+    // Schedule next detection in 500ms
+    if (examActive) {
+        setTimeout(runDetectionLoop, 500);  // 2 detections per second
+    }
+}</code></pre>
+
+<p>The loop runs every 500ms (2 times per second). This balances detection accuracy against CPU/GPU load. The <code>isDetecting</code> flag acts as a mutex to prevent overlapping asynchronous calls.</p>
+
+<h2>8.5 Processing Detection Results</h2>
+<pre><code>function handleFaceDetectionResults(results) {
+    const faceCount = results.detections.length;
+    
+    if (faceCount === 1) {
+        // ✅ Exactly one face — all is well
+        noFaceStartTime = null;
+        webcamContainer.classList.add('face-ok');     // Green glow border
+        
+    } else if (faceCount === 0) {
+        // ⚠️ No face detected
+        if (noFaceStartTime === null) {
+            noFaceStartTime = Date.now();              // Start 5-second timer
+        }
+        webcamContainer.classList.add('face-lost');    // Amber pulsing border
+        
+        if (Date.now() - noFaceStartTime >= 5000) {   // 5 seconds elapsed
+            logViolation('No face detected for 5+ seconds');
+            noFaceStartTime = Date.now();              // Reset for next potential violation
+        }
+        
+    } else {
+        // 🚨 Multiple faces detected
+        if (Date.now() - lastMultiFaceTime >= 10000) { // 10-second cooldown
+            logViolation('Multiple faces detected');
+            lastMultiFaceTime = Date.now();
+        }
+        webcamContainer.classList.add('face-multi');   // Red alert border
+    }
+}</code></pre>
+
+<div class="info-box note">
+    <strong>Design Decisions</strong>
+    <strong>5-second grace period for no face:</strong> Prevents false violations when students briefly look down at their keyboard, sneeze, or reach for water.<br>
+    <strong>10-second cooldown for multiple faces:</strong> Prevents rapid-fire violations if someone briefly walks behind the student.
+</div>
+
+<h2>8.6 Tab Switch Detection</h2>
+<pre><code>// Page Visibility API — detects tab switches
+document.addEventListener('visibilitychange', () => {
+    if (document.hidden && examActive) {
+        logViolation('Tab switch detected');
+    }
+});
+
+// Window blur event — detects Alt+Tab
+window.addEventListener('blur', () => {
+    if (examActive) {
+        setTimeout(() => {
+            if (!document.hidden) logViolation('Window focus lost');
+        }, 100);  // 100ms delay to avoid double-counting
+    }
+});</code></pre>
+
+<h2>8.7 Visual Feedback — CSS Animations</h2>
+<pre><code>/* Green glow — face detected, everything OK */
+.webcam-container.face-ok {
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+}
+
+/* Amber pulse — face missing, warning state */
+.webcam-container.face-lost {
+    border-color: #f59e0b;
+    animation: pulse-amber 1.2s infinite;  /* Continuous pulsing */
+}
+
+/* Red alert — multiple faces detected */
+.webcam-container.face-multi {
+    border-color: #ef4444;
+    animation: pulse-red 0.8s infinite;    /* Faster, urgent pulsing */
+}</code></pre>
+
+<!-- ============================================ -->
+<!-- CHAPTER 9 -->
+<!-- ============================================ -->
+<div class="page-break"></div>
+<h1>Chapter 9: Violation System &amp; Auto-Termination</h1>
+
+<h2>9.1 Violation Logging</h2>
+<pre><code>function logViolation(reason) {
+    violationCount++;
+    violationLogs.push({
+        strike: violationCount,
+        reason: reason,                              // e.g., "Tab switch detected"
+        time: new Date().toLocaleTimeString('en-IN')  // e.g., "3:45:22 pm"
+    });
+    
+    // Show toast banner with exact reason (visible for 6 seconds)
+    // Update persistent on-screen notice
+    // Update header counter
+    
+    if (violationCount >= 3) {
+        alert('EXAM TERMINATED DUE TO PROCTORING VIOLATIONS!');
+        submitExam(true);  // Force-submit with terminated = true
+    }
+}</code></pre>
+
+<h2>9.2 Three-Strike System</h2>
+<table>
+    <tr><th>Strike</th><th>What Happens</th><th>Message Shown</th></tr>
+    <tr><td>1 of 3</td><td>Warning toast + counter update</td><td>"2 more strikes will terminate your exam"</td></tr>
+    <tr><td>2 of 3</td><td>Warning toast + counter turns red</td><td>"1 more strike will terminate your exam"</td></tr>
+    <tr><td>3 of 3</td><td>Exam auto-terminated + force-submitted</td><td>"Maximum strikes reached! EXAM TERMINATED"</td></tr>
+</table>
+
+<h2>9.3 Violation Types</h2>
+<table>
+    <tr><th>Violation</th><th>Trigger</th><th>Grace Period</th></tr>
+    <tr><td>No face detected</td><td>Face missing for 5+ continuous seconds</td><td>5 seconds</td></tr>
+    <tr><td>Multiple faces</td><td>2+ faces in the webcam frame</td><td>10-second cooldown</td></tr>
+    <tr><td>Tab switch</td><td>Student switches to another browser tab</td><td>Immediate</td></tr>
+    <tr><td>Window blur</td><td>Student Alt+Tabs to another application</td><td>Immediate</td></tr>
+</table>
+
+<!-- ============================================ -->
+<!-- CHAPTER 10 -->
+<!-- ============================================ -->
+<h1>Chapter 10: Security Measures</h1>
+
+<table>
+    <tr><th>Threat</th><th>How We Handle It</th></tr>
+    <tr><td>Students seeing correct answers in DevTools</td><td>Answers are <strong>never sent</strong> to the browser — the <code>GET /api/questions</code> endpoint excludes the <code>correct_answer</code> column</td></tr>
+    <tr><td>Students accessing admin results API</td><td><code>GET /api/results</code> requires a valid authorization token — returns <code>401 Unauthorized</code> without it</td></tr>
+    <tr><td>Cheating during exam</td><td>AI face detection + tab switch monitoring + 3-strike auto-termination</td></tr>
+    <tr><td>Students finding the admin page</td><td>No link to <code>/admin.html</code> exists anywhere on the student portal</td></tr>
+    <tr><td>SQL injection attacks</td><td>All queries use parameterized statements (<code>?</code> placeholders) — user input is never concatenated into SQL strings</td></tr>
+    <tr><td>Session hijacking</td><td>Admin token stored in <code>sessionStorage</code> (auto-cleared when tab closes, not shared across tabs)</td></tr>
+</table>
+
+<!-- ============================================ -->
+<!-- CHAPTER 11-12 -->
+<!-- ============================================ -->
+<div class="page-break"></div>
+<h1>Chapter 11: Faculty Admin Dashboard</h1>
+
+<h2>11.1 Authentication Flow</h2>
+<ol>
+    <li>Faculty opens <code>/admin.html</code> → Lock screen with passcode input appears</li>
+    <li>Faculty enters passcode → <code>POST /api/admin/login</code> sent to server</li>
+    <li>Server validates → Returns session token</li>
+    <li>Token stored in <code>sessionStorage</code> (persists only for the current tab)</li>
+    <li>Lock screen hides, dashboard loads → <code>GET /api/results</code> fetched with token</li>
+    <li>Sign Out → <code>sessionStorage.removeItem('faculty_token')</code> → Lock screen returns</li>
+</ol>
+
+<h2>11.2 Dashboard Features</h2>
+<ul>
+    <li><strong>4 KPI metric cards:</strong> Total Candidates, Pass Rate (%), Proctor Flags, Terminations</li>
+    <li><strong>Sortable data table:</strong> Click any column header to sort ascending/descending</li>
+    <li><strong>Search box:</strong> Filter by student name or roll number in real-time</li>
+    <li><strong>Status filter:</strong> Show All / Passed Only / Failed Only / Terminated Only</li>
+    <li><strong>Color-coded verdicts:</strong> Green = PASSED, Red = FAILED, Dark = TERMINATED</li>
+</ul>
+
+<h1>Chapter 12: PDF Certificate Generation</h1>
+
+<p>Using the <strong>jsPDF</strong> library, we generate a professional scorecard entirely in the browser:</p>
+<pre><code>const doc = new jsPDF('p', 'mm', 'a4');  // Portrait, millimeters, A4 size
+
+// Title
+doc.setFontSize(22);
+doc.text('Online Examination System', 105, 20, { align: 'center' });
+
+// Student details (label-value pairs)
+doc.text('Student Name:', 20, 60);
+doc.text(studentData.name, 75, 60);
+doc.text('Score:', 20, 68);
+doc.text(score + ' / ' + total, 75, 68);
+
+// Violation audit trail (if any)
+violationLogs.forEach(v => {
+    doc.text('• Strike ' + v.strike + '/3: ' + v.reason, 24, y);
+    y += 4.5;
+});
+
+// Download
+doc.save('Result_' + rollNumber + '.pdf');</code></pre>
+
+<p>The PDF includes: student name, roll number, score, percentage, pass/fail status, violation log with exact timestamps and reasons, and a computer-generated footer.</p>
+
+<!-- ============================================ -->
+<!-- CHAPTER 13-14 -->
+<!-- ============================================ -->
+<div class="page-break"></div>
+<h1>Chapter 13: Deployment &amp; Remote Access</h1>
+
+<h2>13.1 The Problem</h2>
+<p>The server runs on <code>http://localhost:3000</code> — "localhost" means "this computer only." A friend in another city cannot access it. We needed a public URL that forwards traffic to our local server.</p>
+
+<h2>13.2 Solution: SSH Tunnel via localhost.run</h2>
+<pre><code>ssh -R 80:localhost:3000 nokey@localhost.run</code></pre>
+<p><strong>Command breakdown:</strong></p>
+<ul>
+    <li><code>ssh</code> — Establish a Secure Shell connection</li>
+    <li><code>-R 80:localhost:3000</code> — <strong>Reverse port forwarding:</strong> "When someone connects to port 80 on the remote server, forward that traffic to port 3000 on my local machine"</li>
+    <li><code>nokey@localhost.run</code> — Connect to localhost.run service (free, no registration)</li>
+</ul>
+<p>This provides a public URL like <code>https://d2c0a79a38e8bf.lhr.life</code> that anyone can access.</p>
+
+<h2>13.3 Defensive Fetch Wrapper</h2>
+<p>We created a <code>safeFetchJson()</code> wrapper that validates the response is actually JSON before parsing it — preventing crashes if the tunnel serves HTML error pages:</p>
+<pre><code>async function safeFetchJson(url, options = {}) {
+    const response = await fetch(url, { ...options, headers: { ... } });
+    
+    const contentType = response.headers.get('content-type');
+    if (!contentType.includes('application/json')) {
+        throw new Error('Server did not return JSON. Check your connection.');
+    }
+    
+    return await response.json();
+}</code></pre>
+
+<h1>Chapter 14: Mobile Optimization</h1>
+<ul>
+    <li><strong>Touch targets:</strong> All buttons have a minimum height of 52px (Apple recommends 44px)</li>
+    <li><strong>Tap-to-enlarge webcam:</strong> Tapping the small preview expands it to a centered full-screen overlay</li>
+    <li><strong>Horizontal question palette:</strong> The 10 numbered buttons scroll horizontally on small screens</li>
+    <li><strong>Webcam mirror:</strong> CSS <code>transform: scaleX(-1)</code> creates a natural mirror effect</li>
+    <li><strong>Dashed oval face guide:</strong> Helps students position their face correctly</li>
+</ul>
+
+<!-- ============================================ -->
+<!-- CHAPTER 15 -->
+<!-- ============================================ -->
+<div class="page-break"></div>
+<h1>Chapter 15: Problems Faced &amp; Solutions</h1>
+
+<table>
+    <tr><th>#</th><th>Problem</th><th>Root Cause</th><th>Solution</th></tr>
+    <tr>
+        <td>1</td>
+        <td><code>better-sqlite3</code> installation failed</td>
+        <td>Requires Visual Studio Build Tools for native C++ compilation</td>
+        <td>Switched to <code>sql.js</code> (pure JavaScript, no build tools)</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Localtunnel broke API calls with JSON parse errors</td>
+        <td>Localtunnel injects an HTML interstitial page before API requests</td>
+        <td>Switched to <code>localhost.run</code> SSH tunnel (no interstitial)</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>Students could potentially see correct answers</td>
+        <td>Design decision needed from the start</td>
+        <td>Never send <code>correct_answer</code> to browser — grade server-side only</td>
+    </tr>
+    <tr>
+        <td>4</td>
+        <td>Anyone could access admin results via API</td>
+        <td>No authentication on the <code>/api/results</code> endpoint</td>
+        <td>Added token-based auth: passcode → token → protected API</td>
+    </tr>
+    <tr>
+        <td>5</td>
+        <td>Admin password shown in placeholder text</td>
+        <td>Placeholder revealed the default passcode</td>
+        <td>Removed all password hints from the UI</td>
+    </tr>
+    <tr>
+        <td>6</td>
+        <td>Webcam too small on phones</td>
+        <td>Fixed-size container didn't scale for mobile</td>
+        <td>Added tap-to-enlarge + dashed oval face guide</td>
+    </tr>
+    <tr>
+        <td>7</td>
+        <td>"Next" button did nothing on last question</td>
+        <td>No handler for navigating past Question 10</td>
+        <td>Auto-hide Next on Q10, visually highlight Submit button</td>
+    </tr>
+    <tr>
+        <td>8</td>
+        <td>Students didn't know what counted as cheating</td>
+        <td>No upfront communication of proctoring rules</td>
+        <td>Added Pre-Exam Rules modal with mandatory checkbox</td>
+    </tr>
+    <tr>
+        <td>9</td>
+        <td>Violation toast disappeared too fast to read</td>
+        <td>Default 3-second display was too quick</td>
+        <td>Extended to 6 seconds + added persistent on-screen notice</td>
+    </tr>
+    <tr>
+        <td>10</td>
+        <td>Admin and student pages looked like different websites</td>
+        <td>Inconsistent color schemes and layouts</td>
+        <td>Unified navbar, fonts, icons, and color palette across both</td>
+    </tr>
+</table>
+
+<!-- ============================================ -->
+<!-- CONCLUSION -->
+<!-- ============================================ -->
+<div class="page-break"></div>
+<h1>Chapter 16: Conclusion &amp; Future Enhancements</h1>
+
+<h2>16.1 Conclusion</h2>
+<p>We successfully developed a full-stack Online Examination System with AI-powered webcam proctoring. The system demonstrates proficiency in:</p>
+<ul>
+    <li><strong>Full-stack web development</strong> — Building both the server (Node.js/Express) and client (HTML/CSS/JavaScript)</li>
+    <li><strong>REST API design</strong> — Creating structured endpoints with proper HTTP methods and status codes</li>
+    <li><strong>Database management</strong> — Designing a relational schema with foreign keys, constraints, and seed data</li>
+    <li><strong>Client-side AI/ML</strong> — Integrating Google MediaPipe for real-time face detection in the browser</li>
+    <li><strong>Security best practices</strong> — Server-side grading, token authentication, protected routes, parameterized queries</li>
+    <li><strong>Responsive design</strong> — Touch-optimized mobile layouts with Tailwind CSS</li>
+    <li><strong>PDF generation</strong> — Creating downloadable documents programmatically with jsPDF</li>
+</ul>
+
+<p>The entire application runs from <strong>6 source files</strong> (2,780 lines) with only <strong>2 npm dependencies</strong> — demonstrating that powerful, feature-rich web applications can be built with minimal tooling.</p>
+
+<h2>16.2 Future Enhancements</h2>
+<ol>
+    <li>Question bank randomization — so each student gets a different question order</li>
+    <li>Eye-gaze tracking for more advanced proctoring</li>
+    <li>Email-based result notifications to students and faculty</li>
+    <li>Support for multiple exam subjects and question pools</li>
+    <li>Time analytics — tracking how long each student spent per question</li>
+    <li>Export results to Excel/CSV from the admin dashboard</li>
+    <li>Question difficulty levels (easy/medium/hard) with weighted scoring</li>
+    <li>Real-time monitoring — faculty can watch ongoing exams live</li>
+</ol>
+
+<hr>
+
+<p style="text-align: center; color: #64748b; font-size: 10pt; margin-top: 40px;">
+    <em>This is a computer-generated project report for the Online Examination System microproject.<br>
+    Department of Computer Engineering — Diploma Microproject — Academic Year 2026–2027</em>
+</p>
+
+</body>
+</html>

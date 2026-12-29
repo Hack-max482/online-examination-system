@@ -1,0 +1,10 @@
+node_modules/
+exam_system.db
+exam_system_from_zip.db
+exam_backup_recovery.json
+*.zip
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
